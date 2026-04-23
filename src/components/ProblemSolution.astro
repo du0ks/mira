@@ -1,0 +1,182 @@
+---
+---
+
+<section id="problem" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag reveal">The Challenge</p>
+      <h2 class="reveal">The Problem with <span class="text-accent">Generic</span> Learning</h2>
+      <p class="reveal">Children in special education deserve more than one-size-fits-all content. But most tools still rely on anonymous characters and disconnected experiences.</p>
+    </div>
+
+    <div class="comparison-grid">
+      <!-- BEFORE -->
+      <div class="comparison-card before-card reveal-left">
+        <div class="card-label before-label">Today's Reality</div>
+        <ul class="comparison-list">
+          <li>
+            <span class="list-icon">✕</span>
+            <div>
+              <strong>Anonymous characters</strong>
+              <p>Generic cartoon figures the child can't relate to personally</p>
+            </div>
+          </li>
+          <li>
+            <span class="list-icon">✕</span>
+            <div>
+              <strong>Disconnected reinforcement</strong>
+              <p>What happens at school stays at school — parents are left out of the loop</p>
+            </div>
+          </li>
+          <li>
+            <span class="list-icon">✕</span>
+            <div>
+              <strong>Passive memorization</strong>
+              <p>Repetitive drills without personal context lead to surface learning, not real understanding</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- AFTER -->
+      <div class="comparison-card after-card reveal-right">
+        <div class="card-label after-label">The MIRA Way</div>
+        <ul class="comparison-list">
+          <li>
+            <span class="list-icon check">✓</span>
+            <div>
+              <strong>The child IS the character</strong>
+              <p>AI creates learning scenarios starring the child's own face, name, and favorite objects</p>
+            </div>
+          </li>
+          <li>
+            <span class="list-icon check">✓</span>
+            <div>
+              <strong>Connected ecosystem</strong>
+              <p>Teacher assigns a goal → MIRA generates content → parent reinforces at home</p>
+            </div>
+          </li>
+          <li>
+            <span class="list-icon check">✓</span>
+            <div>
+              <strong>Active self-learning</strong>
+              <p>"I am doing this" — children learn by seeing themselves perform actions, building real self-concept</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tag {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .comparison-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .comparison-card {
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .before-card {
+    background: #F2EDE6;
+    border: 1px solid #DDD8CF;
+  }
+
+  .after-card {
+    background: var(--color-surface);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: var(--shadow-md), 0 0 0 2px rgba(67,56,202,0.12);
+  }
+
+  .card-label {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid;
+  }
+
+  .before-label {
+    color: var(--color-text-muted);
+    border-color: #CCC7BE;
+  }
+
+  .after-label {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .comparison-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .comparison-list li {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .list-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+    background: rgba(139,139,158,0.12);
+    color: var(--color-text-muted);
+  }
+
+  .list-icon.check {
+    background: rgba(67,56,202,0.1);
+    color: var(--color-primary);
+  }
+
+  .comparison-list strong {
+    display: block;
+    font-size: var(--text-base);
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+  }
+
+  .comparison-list p {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .before-card .comparison-list strong {
+    color: var(--color-text-muted);
+  }
+</style>

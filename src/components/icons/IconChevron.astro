@@ -1,0 +1,8 @@
+---
+interface Props { class?: string; direction?: 'down' | 'up' | 'left' | 'right'; }
+const { class: className, direction = 'down' } = Astro.props;
+const rotations = { down: '0', up: '180', left: '90', right: '-90' };
+---
+<svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={`transform: rotate(${rotations[direction]}deg); transition: transform 300ms ease;`}>
+  <polyline points="6 9 12 15 18 9"/>
+</svg>

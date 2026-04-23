@@ -1,0 +1,183 @@
+---
+const plans = [
+  {
+    name: "Families",
+    desc: "For parents looking to reinforce learning safely at home.",
+    price: "Coming Soon",
+    features: ["1 Child Profile", "Unlimited AI Scenarios", "Progress Tracking", "Parent Dashboard"],
+    cta: "Join Waitlist",
+    ctaLink: "#waitlist",
+    highlighted: false
+  },
+  {
+    name: "Education Centers",
+    desc: "For special educators and therapists managing multiple students.",
+    price: "Coming Soon",
+    features: ["Unlimited Child Profiles", "Goal Assignment System", "Parent Connection Hub", "Institution Dashboard", "Priority Support"],
+    cta: "Get Early Access",
+    ctaLink: "#waitlist",
+    highlighted: true
+  },
+  {
+    name: "Institutions",
+    desc: "For schools and clinics running pilot programs with custom needs.",
+    price: "Let's Talk",
+    features: ["Custom Integrations", "Dedicated Account Manager", "Research Partnerships", "Bulk Licensing"],
+    cta: "Contact Us",
+    ctaLink: "mailto:contact@mira.learning",
+    highlighted: false
+  }
+];
+---
+
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag reveal">Pricing</p>
+      <h2 class="reveal">Accessible to <span class="text-gradient">everyone</span></h2>
+      <p class="reveal">We're finalizing our programs. Join the waitlist for early adopter benefits and special pricing.</p>
+    </div>
+
+    <div class="pricing-grid">
+      {plans.map((plan, i) => (
+        <div class={`pricing-card card ${plan.highlighted ? 'highlighted' : ''} reveal`} style={`--delay: ${i * 0.1}s`}>
+          {plan.highlighted && <div class="highlight-badge">Recommended</div>}
+          <h3 class="plan-name">{plan.name}</h3>
+          <p class="plan-desc">{plan.desc}</p>
+          <div class="plan-price">
+            <span class="price-value">{plan.price}</span>
+          </div>
+          <ul class="plan-features">
+            {plan.features.map(f => (
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a href={plan.ctaLink} class={`btn ${plan.highlighted ? 'btn-primary' : 'btn-secondary'} plan-cta`}>
+            {plan.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tag {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+
+  @media (min-width: 768px) {
+    .pricing-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .pricing-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition-delay: var(--delay, 0s);
+  }
+
+  .pricing-card.highlighted {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+  }
+
+  @media (min-width: 768px) {
+    .pricing-card.highlighted {
+      transform: scale(1.04);
+      z-index: 1;
+    }
+    .pricing-card.highlighted:hover {
+      transform: scale(1.04) translateY(-4px);
+    }
+  }
+
+  .highlight-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+
+  .plan-desc {
+    font-size: var(--text-sm);
+    min-height: 42px;
+    margin-bottom: var(--space-4);
+  }
+
+  .plan-price {
+    padding: var(--space-4) 0;
+    margin-bottom: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .price-value {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .plan-features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+    flex-grow: 1;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .plan-features li svg {
+    flex-shrink: 0;
+  }
+
+  .plan-cta {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+  }
+</style>

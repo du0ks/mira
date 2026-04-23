@@ -1,0 +1,218 @@
+---
+const steps = [
+  {
+    num: "01",
+    title: "Upload Child Profile",
+    desc: "Parent or educator uploads the child's name, photos, and favorite objects to create a unique profile.",
+    emoji: "📸"
+  },
+  {
+    num: "02",
+    title: "Assign a Target Skill",
+    desc: "The educator selects a learning goal — like handwashing, brushing teeth, or setting the table.",
+    emoji: "🎯"
+  },
+  {
+    num: "03",
+    title: "AI Generates Scenarios",
+    desc: "MIRA creates personalized learning scenes starring the child, performing the target action step by step.",
+    emoji: "✨"
+  },
+  {
+    num: "04",
+    title: "Reinforce at Home",
+    desc: "Parents receive the same scenarios on their phone, continuing the learning journey and tracking progress.",
+    emoji: "🏠"
+  }
+];
+---
+
+<section id="how-it-works" class="section section-dark grain">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag reveal">How It Works</p>
+      <h2 class="reveal">From profile to progress <br/>in <span class="text-accent">four simple steps</span></h2>
+      <p class="reveal">A seamless experience that connects everyone involved in the child's learning journey.</p>
+    </div>
+
+    <div class="steps-container">
+      <!-- Connector line (SVG) -->
+      <svg class="connector-line" viewBox="0 0 4 600" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="2" y1="0" x2="2" y2="600" class="connector-path" />
+      </svg>
+
+      <div class="steps-list">
+        {steps.map((step, i) => (
+          <div class="step-item reveal" style={`--delay: ${i * 0.12}s`}>
+            <div class="step-marker">
+              <span class="step-num">{step.num}</span>
+            </div>
+            <div class="step-content">
+              <div class="step-emoji">{step.emoji}</div>
+              <h3 class="step-title">{step.title}</h3>
+              <p class="step-desc">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="steps-cta reveal text-center">
+      <a href="#waitlist" class="btn btn-primary btn-lg">Start Your Journey</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tag {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-3);
+  }
+
+  .section-dark .section-header p {
+    color: rgba(250,247,242,0.6);
+  }
+
+  .steps-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .connector-line {
+    position: absolute;
+    left: 23px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .connector-path {
+    stroke: rgba(255,255,255,0.1);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .steps-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .step-item {
+    display: flex;
+    gap: var(--space-6);
+    align-items: flex-start;
+    transition-delay: var(--delay, 0s);
+  }
+
+  .step-marker {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 6px var(--color-dark),
+                0 0 0 8px rgba(224,122,95,0.3);
+  }
+
+  .step-num {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: white;
+  }
+
+  .step-content {
+    flex: 1;
+    padding-top: var(--space-1);
+  }
+
+  .step-emoji {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .step-title {
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-text-inverse);
+    margin-bottom: var(--space-2);
+  }
+
+  .step-desc {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: rgba(250,247,242,0.6);
+    margin: 0;
+  }
+
+  .steps-cta {
+    margin-top: var(--space-16);
+  }
+
+  .btn-lg {
+    padding: var(--space-4) var(--space-10);
+    font-size: var(--text-base);
+  }
+
+  /* Desktop horizontal layout */
+  @media (min-width: 1024px) {
+    .steps-container {
+      max-width: 100%;
+    }
+
+    .connector-line {
+      left: 0;
+      top: 23px;
+      width: 100%;
+      height: 4px;
+    }
+
+    .connector-line {
+      /* Use horizontal line */
+    }
+
+    .steps-list {
+      flex-direction: row;
+      gap: var(--space-6);
+    }
+
+    .step-item {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .step-content {
+      padding-top: 0;
+    }
+
+    .connector-line {
+      display: none; /* hide vertical line on desktop, use border instead */
+    }
+
+    .steps-list::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 48px;
+      right: 48px;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+      z-index: 0;
+    }
+  }
+</style>

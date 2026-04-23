@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../../assets/logo.png';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<Image src={logoImg} alt="MIRA logo" class={className} width={120} height={120} />

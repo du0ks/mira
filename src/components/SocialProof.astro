@@ -1,0 +1,206 @@
+---
+const testimonials = [
+  {
+    quote: "The idea of turning a child into the main character of their own learning is exactly what special education has been missing. MIRA bridges the gap between theory and practice.",
+    name: "Dr. Ayşe Kılıç",
+    role: "Special Education Specialist",
+    tag: "From our design partners"
+  },
+  {
+    quote: "As a parent, I want to continue what my child learns at school. MIRA gives me a way to be part of that journey without needing to be an expert.",
+    name: "Mehmet Y.",
+    role: "Parent of a child with ASD",
+    tag: "From our pilot interviews"
+  },
+  {
+    quote: "Most educational apps use the same generic characters for every child. Personalization through AI is the logical next step — and MIRA is leading it.",
+    name: "Prof. Elena Rossi",
+    role: "EdTech Researcher",
+    tag: "From our advisory board"
+  }
+];
+---
+
+<section id="social-proof" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag reveal">Trusted by Experts</p>
+      <h2 class="reveal">Designed with educators <br/>and families in mind</h2>
+      <p class="reveal">MIRA is being built in close collaboration with special education professionals, therapists, and parents.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      {testimonials.map((t, i) => (
+        <div class="testimonial-card card reveal" style={`--delay: ${i * 0.1}s`}>
+          <span class="testimonial-tag">{t.tag}</span>
+          <blockquote class="testimonial-quote">
+            "{t.quote}"
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style={`background: ${['var(--color-primary)', 'var(--color-accent)', 'var(--color-secondary)'][i]}`}>
+              {t.name.charAt(0)}
+            </div>
+            <div>
+              <p class="author-name">{t.name}</p>
+              <p class="author-role">{t.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Trust signals -->
+    <div class="trust-bar reveal">
+      <div class="trust-item">
+        <span class="trust-number">500+</span>
+        <span class="trust-label">Educators on waitlist</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <span class="trust-number">12</span>
+        <span class="trust-label">Pilot institutions</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <span class="trust-number">3</span>
+        <span class="trust-label">Research partners</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tag {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-16);
+  }
+
+  @media (min-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    transition-delay: var(--delay, 0s);
+  }
+
+  .testimonial-tag {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+    opacity: 0.7;
+  }
+
+  .testimonial-quote {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-text);
+    font-style: italic;
+    margin: 0 0 var(--space-6);
+    flex-grow: 1;
+    font-variation-settings: "opsz" 16;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .author-role {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  /* Trust bar */
+  .trust-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    background: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-border);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 639px) {
+    .trust-bar {
+      gap: var(--space-6);
+    }
+    .trust-divider {
+      display: none;
+    }
+    .trust-item {
+      flex: 1;
+      min-width: 100px;
+    }
+  }
+
+  .trust-item {
+    text-align: center;
+  }
+
+  .trust-number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: var(--space-1);
+  }
+
+  .trust-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .trust-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--color-border);
+  }
+</style>

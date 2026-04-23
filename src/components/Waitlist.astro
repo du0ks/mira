@@ -1,0 +1,332 @@
+---
+---
+
+<section id="waitlist" class="section section-dark grain">
+  <div class="container">
+    <div class="waitlist-wrapper">
+      <div class="waitlist-content reveal">
+        <p class="section-tag">Early Access</p>
+        <h2>Be part of the journey</h2>
+        <p class="waitlist-sub">Join our waitlist to get early access and help shape the future of personalized learning for special education.</p>
+      </div>
+
+      <div class="waitlist-form-wrapper reveal">
+        <form id="waitlist-form" class="waitlist-form" novalidate>
+          <div class="form-group">
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="waitlist-email"
+                name="email"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+                aria-label="Email address"
+                aria-describedby="email-error"
+              />
+              <button type="submit" class="btn btn-primary submit-btn">
+                Get Early Access
+              </button>
+            </div>
+            <p id="email-error" class="form-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <label class="consent-label">
+            <input type="checkbox" id="consent-check" name="consent" required aria-describedby="consent-error" />
+            <span class="checkmark"></span>
+            <span class="consent-text">I agree to receive updates from MIRA. You can unsubscribe at any time. We respect your privacy in accordance with GDPR and KVKK.</span>
+          </label>
+          <p id="consent-error" class="form-error" role="alert" aria-live="polite"></p>
+        </form>
+
+        <!-- Success State -->
+        <div id="waitlist-success" class="success-state" style="display: none;">
+          <div class="success-icon">
+            <svg viewBox="0 0 52 52" class="checkmark-svg">
+              <circle cx="26" cy="26" r="24" fill="none" stroke="var(--color-secondary)" stroke-width="3" class="checkmark-circle"/>
+              <path fill="none" stroke="var(--color-secondary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 27l7 7 15-15" class="checkmark-path"/>
+            </svg>
+          </div>
+          <h3 class="success-title">You're on the list!</h3>
+          <p class="success-desc">Thank you for joining. We'll be in touch soon with early access details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tag {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-3);
+  }
+
+  .waitlist-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .waitlist-wrapper {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .waitlist-content h2 {
+    color: var(--color-text-inverse);
+    margin-bottom: var(--space-4);
+  }
+
+  .waitlist-sub {
+    color: rgba(250,247,242,0.6);
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  /* Form */
+  .waitlist-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .input-wrapper {
+    display: flex;
+    gap: var(--space-2);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-full);
+    padding: var(--space-1);
+    transition: border-color var(--transition-normal),
+                box-shadow var(--transition-normal);
+  }
+
+  .input-wrapper:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(224,122,95,0.2);
+  }
+
+  .input-wrapper.error {
+    border-color: #EF4444;
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.2);
+  }
+
+  input[type="email"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: var(--space-3) var(--space-5);
+    color: var(--color-text-inverse);
+    font-size: var(--text-base);
+    outline: none;
+    min-width: 0;
+  }
+
+  input[type="email"]::placeholder {
+    color: rgba(250,247,242,0.4);
+  }
+
+  .submit-btn {
+    flex-shrink: 0;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+    border-radius: var(--radius-full);
+  }
+
+  @media (max-width: 639px) {
+    .input-wrapper {
+      flex-direction: column;
+      border-radius: var(--radius-xl);
+      padding: var(--space-2);
+    }
+    .submit-btn {
+      width: 100%;
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  .form-error {
+    font-size: var(--text-xs);
+    color: #EF4444;
+    margin: var(--space-1) 0 0 var(--space-4);
+    min-height: 1.2em;
+  }
+
+  /* Consent checkbox */
+  .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    cursor: pointer;
+    padding-left: var(--space-2);
+  }
+
+  .consent-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .checkmark {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-fast),
+                border-color var(--transition-fast);
+    margin-top: 2px;
+  }
+
+  .consent-label input:checked + .checkmark {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .consent-label input:checked + .checkmark::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .consent-label input:focus-visible + .checkmark {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 2px;
+  }
+
+  .consent-text {
+    font-size: var(--text-xs);
+    color: rgba(250,247,242,0.5);
+    line-height: 1.5;
+  }
+
+  /* Success state */
+  .success-state {
+    text-align: center;
+    padding: var(--space-8);
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-6);
+  }
+
+  .checkmark-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: circle-draw 0.6s ease-in-out forwards;
+  }
+
+  .checkmark-path {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: check-draw 0.4s ease-in-out 0.4s forwards;
+  }
+
+  @keyframes circle-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes check-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .success-title {
+    color: var(--color-text-inverse);
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .success-desc {
+    color: rgba(250,247,242,0.6);
+    margin: 0;
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('waitlist-form') as HTMLFormElement;
+    const emailInput = document.getElementById('waitlist-email') as HTMLInputElement;
+    const consentCheck = document.getElementById('consent-check') as HTMLInputElement;
+    const emailError = document.getElementById('email-error') as HTMLElement;
+    const consentError = document.getElementById('consent-error') as HTMLElement;
+    const inputWrapper = emailInput?.parentElement;
+    const successState = document.getElementById('waitlist-success');
+
+    if (!form || !emailInput || !consentCheck) return;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      // Validate email
+      if (!emailInput.value.trim()) {
+        emailError.textContent = 'Please enter your email address.';
+        inputWrapper?.classList.add('error');
+        valid = false;
+      } else if (!emailRegex.test(emailInput.value.trim())) {
+        emailError.textContent = 'Please enter a valid email address.';
+        inputWrapper?.classList.add('error');
+        valid = false;
+      } else {
+        emailError.textContent = '';
+        inputWrapper?.classList.remove('error');
+      }
+
+      // Validate consent
+      if (!consentCheck.checked) {
+        consentError.textContent = 'Please accept the privacy policy to continue.';
+        valid = false;
+      } else {
+        consentError.textContent = '';
+      }
+
+      if (valid) {
+        // Analytics event stub
+        if (typeof window !== 'undefined' && (window as any).dataLayer) {
+          (window as any).dataLayer.push({
+            event: 'waitlist_signup',
+            email: emailInput.value.trim()
+          });
+        }
+
+        // Show success state
+        form.style.display = 'none';
+        if (successState) {
+          successState.style.display = 'block';
+        }
+      }
+    });
+
+    // Clear errors on input
+    emailInput.addEventListener('input', () => {
+      emailError.textContent = '';
+      inputWrapper?.classList.remove('error');
+    });
+
+    consentCheck.addEventListener('change', () => {
+      consentError.textContent = '';
+    });
+  });
+</script>
